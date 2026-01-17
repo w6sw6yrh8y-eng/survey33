@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <title>Survey 🐽</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <h2>Survey</h2>
+
+    <p class="question">
+      “តើវេទិកាប្រព័ន្ធផ្សព្វផ្សាយសង្គមដូចជា Facebook, Instagram, TikTok និងផ្សេងៗទៀតគួរតែត្រូវបានហាមឃាត់សម្រាប់កុមារអាយុពី 1 ដល់ 10 ឆ្នាំនៅក្នុងប្រទេសកម្ពុជាដែរឬទេ?🤔”
+    </p>
+
+    <input id="comment" placeholder="សរសេរមតិរបស់អ្នក 🎀" />
+
+    <button onclick="send()">Submit</button>
+  </div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDFhGTiIqd4gn3bKS--2sakrjDkw20CeV4",
+    authDomain: "survey-98c85.firebaseapp.com",
+    projectId: "survey-98c85",
+    storageBucket: "survey-98c85.appspot.com",
+    messagingSenderId: "513850833678",
+    appId: "1:513850833678:web:98ab9c3cafbb03c4a5755f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.send = async () => {
+    const text = document.getElementById("comment").value;
+    if (!text) return alert("សូមបញ្ចូលមតិរបស់អ្នក🎀 ");
+
+    await addDoc(collection(db, "comments"), {
+      message: text,
+      time: new Date()
+    });
+
+    document.getElementById("comment").value = "";
+    alert("💖 Sent!");
+  };
+</script>
+</body>
+</html>
